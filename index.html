@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Plan Expert Dommages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Bibliothèque de pièces ────────────────────────── -->
+    <aside id="library-panel" role="complementary" aria-label="Bibliothèque de pièces">
+      <div id="library-header">
+        <span class="library-title">Bibliothèque</span>
+        <button id="btn-close-library" aria-label="Fermer le panneau">✕</button>
+      </div>
+      <div id="library-grid" role="list">
+        <!-- Injecté par modules/library.js -->
+      </div>
+    </aside>
+
+    <!-- ── Panneau inspecteur ──────────────────────────── -->
+    <aside id="inspector-panel" class="panel-hidden" role="complementary" aria-label="Inspecteur de pièce">
+      <div id="inspector-header">
+        <button id="btn-close-inspector" aria-label="Fermer l'inspecteur">←</button>
+        <span id="inspector-room-name"></span>
+      </div>
+      <div id="inspector-body"></div>
+    </aside>
+
+    <!-- ── Zone de dessin ───────────────────────────────── -->
+    <main id="canvas-area">
+      <div id="canvas-toolbar">
+        <button id="btn-open-library" aria-label="Ouvrir la bibliothèque">☰</button>
+        <span id="app-title">Plan Expert</span>
+        <div class="tb-sep"></div>
+        <button id="btn-new-plan"   class="tb-btn" title="Nouveau plan">Nouveau</button>
+        <button id="btn-save-json"  class="tb-btn" title="Sauvegarder en JSON">JSON↓</button>
+        <button id="btn-load-json"  class="tb-btn" title="Charger un JSON">JSON↑</button>
+        <button id="btn-export-png" class="tb-btn" title="Exporter en PNG">PNG</button>
+      </div>
+
+      <svg id="plan-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plan du bien">
+        <defs>
+          <pattern id="bg-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dde1e7" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <!-- Grille de fond (hors viewport pour qu'elle reste fixe) -->
+        <rect id="svg-bg" width="100%" height="100%" fill="url(#bg-grid)"/>
+        <!-- Viewport : zoom + pan appliqués ici -->
+        <g id="viewport">
+          <g id="rooms-layer"></g>
+          <g id="connectors-layer"></g>
+        </g>
+      </svg>
+
+      <!-- Bouton flottant — visible sur mobile uniquement -->
+      <button id="fab-add" aria-label="Ajouter une pièce">＋</button>
+    </main>
+
+  </div>
+
+  <!-- Fond semi-transparent pour fermer la bottom-sheet (mobile) -->
+  <div id="library-overlay" role="presentation"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
